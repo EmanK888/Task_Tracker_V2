@@ -48,7 +48,7 @@ class TaskListFragment : Fragment(R.layout.fragment_task_list) {
         binding.recyclerTasks.adapter = adapter
 
         binding.fabAdd.setOnClickListener {
-            onAddClick?.invoke() // TODO Part 5: navigate to Add task screen
+            onAddClick?.invoke() // task 5
         }
 
         // Collect the StateFlow only while the fragment view is started.
