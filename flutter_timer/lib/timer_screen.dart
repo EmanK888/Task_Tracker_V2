@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'end_alert.dart';
+import 'timer_mode.dart';
+
 /// Timer screen: app icon, big mm:ss display, a minutes field, and Start / Pause / Reset.
 class TimerScreen extends StatefulWidget {
   const TimerScreen({super.key});
@@ -15,11 +18,15 @@ class _TimerScreenState extends State<TimerScreen> {
   static const int _defaultMinutes = 25;
 
   final TextEditingController _minutesController =
-      TextEditingController(text: _defaultMinutes.toString());
+  TextEditingController(text: _defaultMinutes.toString());
 
   Timer? _timer; // Ticks once per second while the countdown is running.
   int _remainingSeconds = _defaultMinutes * 60;
   bool _isRunning = false;
+
+  // Work/break mode and number of finished work sessions.
+  TimerMode _mode = TimerMode.work;
+  int _completedWorkSessions = 0;
 
   /// Reads the minutes field as an int (0 if empty or invalid).
   int get _minutesFromField => int.tryParse(_minutesController.text.trim()) ?? 0;
@@ -46,6 +53,8 @@ class _TimerScreenState extends State<TimerScreen> {
           _remainingSeconds = 0;
           _isRunning = false;
         });
+        // Count the session, switch mode and alert the user (runs once).
+        _onTimerFinished();
       } else {
         // Lower the remaining time and redraw the screen.
         setState(() => _remainingSeconds--);
@@ -71,6 +80,41 @@ class _TimerScreenState extends State<TimerScreen> {
   /// Updates the display when the minutes field changes (not possible while running).
   void _onMinutesChanged(String _) {
     setState(() => _remainingSeconds = _minutesFromField * 60);
+  }
+
+  /// Loads a mode's default duration into the state and the minutes field.
+  /// Call inside setState. Setting the controller text does not fire
+  /// onChanged, so _remainingSeconds is updated here too.
+  void _loadMode(TimerMode mode) {
+    final int minutes = minutesForMode(mode);
+    _mode = mode;
+    _isRunning = false;
+    _remainingSeconds = minutes * 60;
+    _minutesController.text = minutes.toString();
+  }
+
+  /// Manual Work/Break switch (only while the timer is stopped).
+  void _setMode(TimerMode mode) {
+    if (_isRunning || mode == _mode) return;
+    _timer?.cancel();
+    setState(() => _loadMode(mode));
+  }
+
+  /// Called once when a countdown reaches zero.
+  void _onTimerFinished() {
+    final TimerMode finished = _mode;
+    setState(() {
+      if (finished == TimerMode.work) _completedWorkSessions++;
+      _loadMode(nextMode(finished));
+    });
+
+    if (!mounted) return;
+    showTimerFinishedAlert(
+      context,
+      finished == TimerMode.work
+          ? 'Work session complete. Time for a break.'
+          : 'Break over. Ready for the next work session?',
+    );
   }
 
   @override
@@ -104,6 +148,14 @@ class _TimerScreenState extends State<TimerScreen> {
               ),
               const SizedBox(height: 24),
 
+              // Current mode (Work / Break).
+              Text(
+                labelForMode(_mode),
+                key: const Key('modeLabel'),
+                style: textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 8),
+
               // Large countdown display.
               Text(
                 _formattedTime,
@@ -113,7 +165,22 @@ class _TimerScreenState extends State<TimerScreen> {
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 16),
+
+              // Work/Break selector (disabled while the timer is running).
+              SegmentedButton<TimerMode>(
+                segments: const [
+                  ButtonSegment(value: TimerMode.work, label: Text('Work')),
+                  ButtonSegment(
+                    value: TimerMode.breakTime,
+                    label: Text('Break'),
+                  ),
+                ],
+                selected: {_mode},
+                onSelectionChanged:
+                _isRunning ? null : (Set<TimerMode> s) => _setMode(s.first),
+              ),
+              const SizedBox(height: 24),
 
               // Minutes input (disabled while the timer is running).
               SizedBox(
@@ -158,6 +225,14 @@ class _TimerScreenState extends State<TimerScreen> {
                     label: const Text('Reset'),
                   ),
                 ],
+              ),
+              const SizedBox(height: 24),
+
+              // Number of finished work sessions.
+              Text(
+                'Completed work sessions: $_completedWorkSessions',
+                key: const Key('sessionCounter'),
+                style: textTheme.titleMedium,
               ),
             ],
           ),
