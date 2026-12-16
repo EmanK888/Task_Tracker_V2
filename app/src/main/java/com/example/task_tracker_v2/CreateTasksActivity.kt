@@ -15,7 +15,7 @@ import androidx.core.view.WindowInsetsCompat
 import java.util.Calendar
 import java.util.Locale
 
-class CreateTasksActivity : AppCompatActivity() {
+class CreateTasksActivity : BaseActivity() {
 
     private val viewModel: TaskViewModel by viewModels {
         val dao = TaskDatabase.getInstance(applicationContext).taskDao()

@@ -28,7 +28,7 @@
             android:ellipsize="end"
             android:maxLines="2"
             android:textColor="@color/on_surface"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
+
             app:layout_constraintEnd_toStartOf="@id/checkbox_done"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -48,7 +48,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_small"
             android:textColor="@color/secondary"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
+
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/text_title"
