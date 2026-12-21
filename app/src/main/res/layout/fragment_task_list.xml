@@ -41,7 +41,6 @@
         android:src="@android:drawable/ic_input_add"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:backgroundTint="@color/primary"
         app:tint="@color/on_primary" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

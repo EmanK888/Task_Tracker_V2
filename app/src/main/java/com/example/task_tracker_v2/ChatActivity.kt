@@ -48,7 +48,7 @@ class ChatActivity : BaseActivity() {
         )
 
         tvResponse.text = storage.getString(
-            "last_reply", "Ask me to change the color, font or font size."
+            "last_reply", "Ask me to change the font or font size."
         )
 
         btnSubmit.setOnClickListener {

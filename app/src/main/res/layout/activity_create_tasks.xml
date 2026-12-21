@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+
     android:fillViewport="true"
     android:clipToPadding="false"
     tools:context=".CreateTasksActivity">
@@ -23,8 +23,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="40dp"
         android:text="Back"
-        android:backgroundTint="@color/primary"
-        android:textColor="@color/on_primary"
+
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -93,12 +92,12 @@
         android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
         android:ems="10"
-        android:gravity="start|top"
+
         android:hint="Description"
         android:inputType="textMultiLine"
         android:maxLines="4"
         android:minLines="1"
-        android:textAlignment="center"
+
         android:textColor="@color/on_surface"
         android:textColorHint="@color/secondary"
         app:layout_constraintEnd_toEndOf="parent"
@@ -148,7 +147,7 @@
         android:layout_marginTop="24dp"
         android:layout_marginEnd="16dp"
         android:text="Save"
-        android:backgroundTint="@color/primary"
+
         android:textColor="@color/on_primary"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
