@@ -10,10 +10,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.task_tracker_v2.TaskRepository
-import com.example.task_tracker_v2.TaskViewModel
-import com.example.task_tracker_v2.TaskViewModelFactory
 import com.example.task_tracker_v2.databinding.FragmentTaskListBinding
+import io.flutter.embedding.android.FlutterActivity
 import kotlinx.coroutines.launch
 
 class TaskListFragment : Fragment(R.layout.fragment_task_list) {
@@ -51,6 +49,11 @@ class TaskListFragment : Fragment(R.layout.fragment_task_list) {
             onAddClick?.invoke() // task 5
         }
 
+        // Open the Flutter timer
+        binding.fabTimer.setOnClickListener {
+            startActivity(FlutterActivity.createDefaultIntent(requireContext()))
+        }
+
         // Collect the StateFlow only while the fragment view is started.
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -61,6 +64,7 @@ class TaskListFragment : Fragment(R.layout.fragment_task_list) {
             }
         }
     }
+
     private fun shareTask(task: Task) {
 
         val shareText = """
@@ -83,11 +87,6 @@ class TaskListFragment : Fragment(R.layout.fragment_task_list) {
 
         startActivity(chooser)
     }
-
-
-
-
-
 
     override fun onDestroyView() {
         super.onDestroyView()
